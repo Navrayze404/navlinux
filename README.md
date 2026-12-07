@@ -34,7 +34,7 @@ Boot the target machine from the USB drive.
 Run `lsblk` to check your target disk, then partition it with `cfdisk /dev/sdX`:
 
 * **UEFI:**
-  1. EFI System Partition: at least `512M`, type `EFI System` (skip if reusing an existing EFI partition).
+  1. EFI System Partition: `512M`, type `EFI System` (skip if reusing an existing EFI partition).
   2. Root Partition: remaining space, type `Linux filesystem`.
 * **Legacy BIOS:**
   1. Root Partition: desired space, type `Linux filesystem`.
@@ -83,11 +83,11 @@ chroot /mnt /bin/bash
 
 Run the GRUB commands matching your firmware:
 
-* **UEFI:**
+* **UEFI** (`--removable` writes to `/EFI/BOOT/BOOTX64.EFI` without requiring `efibootmgr`):
   ```bash
   mkdir -p /boot/efi
   mount /dev/sdXZ /boot/efi
-  grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=NavLinux
+  grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=NavLinux --removable
   grub-mkconfig -o /boot/grub/grub.cfg
   ```
 
